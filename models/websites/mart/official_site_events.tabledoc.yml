@@ -1,12 +1,22 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 公式サイトの URL の変更履歴
-description: |-
-  公式サイトの URL が変わった記録と、人が記録した内容です。1 行が 1 回の変更か記録です。
+title:
+  ja: 公式サイトの URL の変更履歴
+  en: History of official website URL changes
+description:
+  ja: |-
+    公式サイトの URL が変わった記録と、人が記録した内容です。1 行が 1 回の変更または記録です。種別（event 列）の意味は次のとおりです。
 
-  - found: 候補の一覧から URL を見つけた
-  - moved: 前の URL からリダイレクトされて、到達先の URL が変わった
-  - manual: 人がサイトを確認して URL を記録した。以後の巡回はこの URL を開く
-  - exclude: 人が対象から外した。後から manual を記録すると対象に戻る
+    - found: 候補の一覧から URL を見つけた
+    - moved: 前の URL からリダイレクトされて、到達先の URL が変わった
+    - manual: 人がサイトを確認して URL を記録した。以後の巡回ではこの URL を開く
+    - exclude: 人が対象から外した。後から manual を記録すると、対象に戻る
+  en: |-
+    Records of changes to the URLs of official websites, and records entered by people. Each row is one change or record. The values of the event column are as follows.
+
+    - found: The URL was found in a list of candidates.
+    - moved: The previous URL redirected, and the destination URL changed.
+    - manual: A person checked the site and recorded the URL. Later crawls open this URL.
+    - exclude: A person excluded the organization from the dataset. Recording manual afterward brings it back.
 columns:
   - name: legal_entity_number
     title: 法人番号
