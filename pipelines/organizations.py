@@ -26,40 +26,40 @@ with m as (
         area_code || cast((11 - (6 * cast(area_code[1] as int) + 5 * cast(area_code[2] as int)
             + 4 * cast(area_code[3] as int) + 3 * cast(area_code[4] as int)
             + 2 * cast(area_code[5] as int)) % 11) % 10 as varchar) as local_government_code,
-        pref_name as prefecture,
-        yomigana,
+        prefecture,
+        name_kana as yomigana,
         case
-            when is_prefecture then pref_name
-            when area_kind = 'designated_city' then designated_city_name
-            else municipality_name
+            when is_prefecture then prefecture
+            when area_kind = 'designated_city' then designated_city
+            else city_and_county
         end as name,
         case
-            when area_kind = 'municipality' and pref_name = '東京都' and municipality_name like '%区'
+            when area_kind = 'municipality' and prefecture = '東京都' and city_and_county like '%区'
                 then 'special_ward'
             else area_kind
         end as organization_type
-    from soumu.code.municipality
+    from soumu.code.municipalities
     where area_kind in ('prefecture', 'municipality', 'designated_city', 'ward')
         -- 北方領土の 6 村は役場が無い
         and area_code not between '01695' and '01700'
 )
-select coalesce(h.corporate_number, '') as legal_entity_number, m.*
+select coalesce(h.legal_entity_number, '') as legal_entity_number, m.*
 from m
-left join houjin_bangou.main.mart_houjin_bangou h
+left join houjin_bangou.legal_entities.legal_entity_numbers h
     -- 表記は「ヶ・ケ」「檮・梼」が揺れる
-    on h.kind = '201' and h.prefecture_name = m.prefecture
+    on h.kind = '201' and h.prefecture = m.prefecture
     and translate(h.name, 'ケ檮', 'ヶ梼') = translate(m.name, 'ケ檮', 'ヶ梼')
     and m.organization_type <> 'ward'
 -- 同じ名前の団体が同じ都道府県に複数あれば、所在地が自分の団体を選ぶ
 -- (法人番号の所在地は、市町村なら自分、政令指定都市なら市役所のある区、都道府県なら県庁所在地)
-qualify row_number() over (partition by m.local_government_code order by h.lg_code = m.local_government_code desc nulls last) = 1
+qualify row_number() over (partition by m.local_government_code order by h.local_government_code = m.local_government_code desc nulls last) = 1
 """
 
 NATIONAL = """
 select
-    corporate_number as legal_entity_number,
+    legal_entity_number,
     '' as local_government_code,
-    prefecture_name as prefecture,
+    prefecture,
     '' as yomigana,
     name,
     case
@@ -67,7 +67,7 @@ select
         when name like '%検察庁' then 'public_prosecutors_office'
         else 'national_agency'
     end as organization_type
-from houjin_bangou.main.mart_houjin_bangou
+from houjin_bangou.legal_entities.legal_entity_numbers
 where kind = '101'
     and not (name like '%簡易裁判所' and name <> '東京簡易裁判所')
     and name not like '%検察審査会'
