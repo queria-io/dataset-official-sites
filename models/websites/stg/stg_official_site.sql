@@ -2,13 +2,13 @@
    build/official_site.csv に書く #}
 
 select
-    nullif(corporate_number, '') as corporate_number,
-    nullif(lg_code, '') as lg_code,
+    nullif(legal_entity_number, '') as legal_entity_number,
+    nullif(local_government_code, '') as local_government_code,
     name,
     organization_type,
-    nullif(prefecture_name, '') as prefecture_name,
-    nullif(url, '') as url,
-    nullif(url_source, '') as url_source,
+    nullif(prefecture, '') as prefecture,
+    nullif(website_url, '') as website_url,
+    nullif(website_url_source, '') as website_url_source,
     nullif(recorded_by, '') as recorded_by,
     nullif(note, '') as note,
     cast(nullif(verified_at, '') as timestamptz) as verified_at,

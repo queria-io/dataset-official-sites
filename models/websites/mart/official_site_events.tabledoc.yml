@@ -8,10 +8,10 @@ description: |-
   - manual: 人がサイトを確認して URL を記録した。以後の巡回はこの URL を開く
   - exclude: 人が対象から外した。後から manual を記録すると対象に戻る
 columns:
-  - name: corporate_number
+  - name: legal_entity_number
     title: 法人番号
     entity: corporate_number
-  - name: lg_code
+  - name: local_government_code
     title: 全国地方公共団体コード
     entity: city
   - name: name
@@ -19,10 +19,10 @@ columns:
   - name: event
     title: 種類
     description: found・moved・manual・exclude
-  - name: url
+  - name: website_url
     title: URL
     description: 変更後の URL か、人が記録した URL。exclude の行は NULL
-  - name: previous_url
+  - name: previous_website_url
     title: 変更前の URL
   - name: recorded_by
     title: 記録した人

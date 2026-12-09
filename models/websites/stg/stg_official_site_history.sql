@@ -2,12 +2,12 @@
    build/official_site_history.csv に書く #}
 
 select
-    nullif(corporate_number, '') as corporate_number,
-    nullif(lg_code, '') as lg_code,
+    nullif(legal_entity_number, '') as legal_entity_number,
+    nullif(local_government_code, '') as local_government_code,
     name,
     event,
-    nullif(url, '') as url,
-    nullif(previous_url, '') as previous_url,
+    nullif(website_url, '') as website_url,
+    nullif(previous_website_url, '') as previous_website_url,
     nullif(recorded_by, '') as recorded_by,
     nullif(note, '') as note,
     cast(recorded_at as timestamptz) as recorded_at

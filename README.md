@@ -6,8 +6,8 @@
 
 | テーブル | 内容 |
 | --- | --- |
-| `main.official_site` | 今の公式サイトの URL。1 行が 1 つの団体・機関。毎月の確認で上書きする |
-| `main.official_site_history` | URL の変更と、人の記録。1 行が 1 回の変更か記録 |
+| `websites.official_sites` | 今の公式サイトの URL。1 行が 1 つの団体・機関。毎月の確認で上書きする |
+| `websites.official_site_events` | URL の変更と、人の記録。1 行が 1 回の変更か記録 |
 
 対象は次のとおりです。
 
@@ -19,28 +19,28 @@
 茨城県の市町村の公式サイトを、確認した日と並べる:
 
 ```sql
-SELECT lg_code, name, url, verified_at
-FROM official_sites.main.official_site
-WHERE prefecture_name = '茨城県' AND organization_type = 'municipality'
-ORDER BY lg_code;
+SELECT local_government_code, name, website_url, verified_at
+FROM official_sites.websites.official_sites
+WHERE prefecture = '茨城県' AND organization_type = 'municipality'
+ORDER BY local_government_code;
 ```
 
 確認できていない団体・機関を、最後に開いた結果と並べる:
 
 ```sql
-SELECT name, url, verified_at, last_http_status, last_page_title
-FROM official_sites.main.official_site
+SELECT name, website_url, verified_at, last_http_status, last_page_title
+FROM official_sites.websites.official_sites
 WHERE verified_at IS NULL OR verified_at < last_checked_at;
 ```
 
 ## 作り方
 
-毎月の巡回（`main.py`）は、公開中のバージョンの `official_site` と `official_site_history` を読み、次のように進みます。
+毎月の巡回（`main.py`）は、公開中のバージョンの `official_sites` と `official_site_events` を読み、次のように進みます。
 
 1. 対象の団体・機関を、標準地域コード（`soumu`）と法人番号（`houjin_bangou`）から作る。人が最後に対象から外した団体・機関は除く
 2. 開く URL を決める。人が最後に記録した URL があればその URL、なければ今の URL。URL が無い団体・機関は、候補の URL をすべて開く
 3. HTTP 200 でページのタイトルに名前を含めば、確認できたとする。人が記録した URL は、HTTP 200 で開ければ確認できたとする
-4. `official_site` を上書きする。確認できた到達先の URL が今の URL と違えば、`official_site_history` に 1 行追記する
+4. `official_sites` を上書きする。確認できた到達先の URL が今の URL と違えば、`official_site_events` に 1 行追記する
 
 名前の照合では、名前のほかに「市」「町」などを除いた語幹（2 文字以上）と、よみがなの語幹（3 文字以上）も使います。「ヶ・ケ」「檮・梼」は同じ文字として扱います。政令指定都市の区は、ほかの団体と重なりやすいので名前だけで照合します。
 
