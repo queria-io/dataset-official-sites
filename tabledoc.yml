@@ -51,5 +51,5 @@ contributors:
 spatial_coverage: [JP]
 update_frequency: monthly
 schemas:
-  - name: main
+  - name: websites
     title: 公式サイト

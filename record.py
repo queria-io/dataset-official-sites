@@ -3,9 +3,9 @@
     scripts/build.sh python record.py 023817 https://www.town.itayanagi.aomori.jp/ --note "候補の URL が別の町のものだった"
     scripts/build.sh python record.py 1000011000005 --exclude --note "理由"
 
-対象は全国地方公共団体コード (地方公共団体) か法人番号 (国の機関)。記録は official_site_history に 1 行追記する。
-URL を記録すると official_site の URL をその URL にし、以後の巡回はその URL を開いて HTTP 200 なら確認できたとする。
---exclude を記録すると official_site から外す。もう一度 URL を記録すれば戻る。
+対象は全国地方公共団体コード (地方公共団体) か法人番号 (国の機関)。記録は official_site_events に 1 行追記する。
+URL を記録すると official_sites の URL をその URL にし、以後の巡回はその URL を開いて HTTP 200 なら確認できたとする。
+--exclude を記録すると official_sites から外す。もう一度 URL を記録すれば戻る。
 記録した人は --by (省略すると git の user.name)。
 """
 
@@ -44,8 +44,8 @@ def main():
     event = {
         **org_fields(org),
         "event": "exclude" if a.exclude else "manual",
-        "url": a.url,
-        "previous_url": site.get("url", ""),
+        "website_url": a.url,
+        "previous_website_url": site.get("website_url", ""),
         "recorded_by": a.by,
         "note": a.note,
         "recorded_at": at,
@@ -54,8 +54,8 @@ def main():
     recorded = {
         **site,
         **org_fields(org),
-        "url": a.url,
-        "url_source": "manual",
+        "website_url": a.url,
+        "website_url_source": "manual",
         "recorded_by": a.by,
         "note": a.note,
         "verified_at": at,
