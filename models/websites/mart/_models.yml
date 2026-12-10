@@ -1,11 +1,11 @@
 version: 2
 
 models:
-  - name: official_site
+  - name: official_sites
     columns:
-      - name: corporate_number
+      - name: legal_entity_number
         data_tests: [unique]
-      - name: lg_code
+      - name: local_government_code
         data_tests: [unique]
       - name: name
         data_tests: [not_null]
@@ -23,18 +23,18 @@ models:
                   - national_agency
                   - court
                   - public_prosecutors_office
-      - name: url
+      - name: website_url
         data_tests:
           # 地方裁判所と家庭裁判所は同じサイト
           - unique:
               config:
                 where: "organization_type <> 'court'"
-      - name: url_source
+      - name: website_url_source
         data_tests:
           - accepted_values:
               arguments:
                 values: [candidate, redirect, manual]
-  - name: official_site_history
+  - name: official_site_events
     columns:
       - name: event
         data_tests:
@@ -42,7 +42,7 @@ models:
           - accepted_values:
               arguments:
                 values: [found, moved, manual, exclude]
-      - name: url
+      - name: website_url
         data_tests:
           - not_null:
               config:

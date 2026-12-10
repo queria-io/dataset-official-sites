@@ -1,10 +1,17 @@
 $schema: https://tabledoc.queria.io/schemas/dataset/v1.json
 name: official_sites
-title: 公式サイト
-description: |-
-  地方公共団体と国の機関の公式サイトの URL です。毎月サイトを開いて、ページのタイトルに団体・機関の名前を含むことを確認し、確認の記録と URL の変更履歴を持ちます。法人番号と全国地方公共団体コードで、ほかのデータセットと結合できます。
+title:
+  ja: 公式サイト
+  en: Official Websites
+description:
+  ja: |-
+    地方公共団体と国の機関の公式サイトの URL です。毎月サイトを開いて、ページのタイトルに団体・機関の名前を含むことを確認し、確認の記録と URL の変更履歴を持ちます。法人番号と全国地方公共団体コードで、ほかのデータセットと結合できます。
 
-  出典：各団体・機関の公式サイト、裁判所ウェブサイト、検察庁ウェブサイト。法人番号は「法人番号公表サイト」（国税庁）、団体の一覧は「統計に用いる標準地域コード」（総務省統計局）。Queria が作成したものです。
+    出典：各団体・機関の公式サイト、裁判所ウェブサイト、検察庁ウェブサイト。法人番号は「法人番号公表サイト」（国税庁）、団体の一覧は「統計に用いる標準地域コード」（総務省統計局）。Queria が作成したものです。
+  en: |-
+    URLs of the official websites of local governments and national government agencies. Every month, each site is opened and checked that the page title contains the name of the organization or agency. The dataset holds the record of the checks and the history of URL changes. It can be joined with other datasets by corporate number and nationwide local government code.
+
+    Source: Official websites of each organization and agency, the Courts in Japan website, and the Public Prosecutors Office website. Corporate numbers are from the "National Tax Agency Corporate Number Publication Site" (National Tax Agency), and the list of organizations is from the "Standard Area Codes for Statistics" (Statistics Bureau, Ministry of Internal Affairs and Communications). Created by Queria.
 image: cover.png
 topics:
   - 公式サイト
@@ -44,5 +51,5 @@ contributors:
 spatial_coverage: [JP]
 update_frequency: monthly
 schemas:
-  - name: main
+  - name: websites
     title: 公式サイト
