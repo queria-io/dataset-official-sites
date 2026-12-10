@@ -73,19 +73,40 @@ def now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
+# 公開名をそろえる前の表と列。公開中のバージョンがまだ前の名前のときは、こちらを読んで今の名前に直す。
+# 新しい名前で 1 度公開したあとは使わないので、そのときに消す
+PREVIOUS_TABLES = {"official_sites": "main.official_site", "official_site_events": "main.official_site_history"}
+PREVIOUS_COLUMNS = {
+    "corporate_number": "legal_entity_number",
+    "lg_code": "local_government_code",
+    "prefecture_name": "prefecture",
+    "url": "website_url",
+    "url_source": "website_url_source",
+    "previous_url": "previous_website_url",
+}
+
+
 def published(con) -> tuple[dict[str, dict], list[dict]]:
     """公開中の official_sites (キーごと) と official_site_events。
     公開中のバージョンに official_site_events が無いときは止まる (人の記録を失わないため)。"""
-    exists = con.execute(
-        "select count(*) from duckdb_columns() where database_name = 'official_sites' "
-        "and schema_name = 'websites' and table_name = 'official_site_events'"
-    ).fetchone()[0]
-    if not exists:
+
+    def exists(schema: str, table: str) -> bool:
+        return con.execute(
+            "select count(*) from duckdb_columns() where database_name = 'official_sites' "
+            "and schema_name = ? and table_name = ?",
+            [schema, table],
+        ).fetchone()[0] > 0
+
+    if exists("websites", "official_site_events"):
+        tables, columns = {t: f"websites.{t}" for t in PREVIOUS_TABLES}, {}
+    elif exists("main", "official_site_history"):
+        tables, columns = PREVIOUS_TABLES, PREVIOUS_COLUMNS
+    else:
         raise SystemExit("公開中のバージョンに websites.official_site_events が無い")
 
     def rows(table: str) -> list[dict]:
-        cur = con.execute(f"select * from official_sites.websites.{table}")
-        cols = [d[0] for d in cur.description]
+        cur = con.execute(f"select * from official_sites.{tables[table]}")
+        cols = [columns.get(d[0], d[0]) for d in cur.description]
         return [{c: text(v) for c, v in zip(cols, r)} for r in cur.fetchall()]
 
     return {key(s): s for s in rows("official_sites")}, rows("official_site_events")
