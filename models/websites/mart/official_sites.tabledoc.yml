@@ -23,7 +23,7 @@ columns:
   - name: legal_entity_number
     title: 法人番号
     description: 13 桁。houjin_bangou と結合できる。政令指定都市の区は NULL
-    entity: corporate_number
+    entity: legal_entity
   - name: local_government_code
     title: 全国地方公共団体コード
     description: 6 桁（検査数字付き）。国の機関は NULL

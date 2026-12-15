@@ -20,7 +20,7 @@ description:
 columns:
   - name: legal_entity_number
     title: 法人番号
-    entity: corporate_number
+    entity: legal_entity
   - name: local_government_code
     title: 全国地方公共団体コード
     entity: city
