@@ -8,8 +8,9 @@
 1. 公開中のバージョンから official_sites と official_site_events を読む
 2. 対象の法人・団体を出す (pipelines/organizations.py)。人が最後に exclude を記録した対象は外す
 3. 開く URL を決める。人が最後に記録した URL (manual) があればそれ、なければ今の URL。
-   URL が無い対象は、候補の一覧から探す
-4. 開いて確認し (pipelines/sites.py)、確認できた到達先の URL が今の URL と違えば履歴に追記する
+   確認できた URL が無い対象は、候補の一覧から探す
+4. 開いて確認し (pipelines/sites.py)、確認できた到達先の URL が今の URL と違えば履歴に追記する。
+   候補のサイトが接続を拒否したときは、候補の URL を未確認 (verified_at が空) で入れる
 5. build/ に書き、dbt でテーブルを作る
 
 前回のバージョンが読めないとき、前回のバージョンに official_site_events が無いときは止まる (記録を失わないため)。
@@ -24,7 +25,7 @@ import duckdb
 from dbt.cli.main import dbtRunner
 
 from pipelines.organizations import candidates, key, organizations
-from pipelines.sites import fetch_all, is_verified
+from pipelines.sites import fetch_all, is_refused, is_verified
 
 # dbt を読み込むとルートロガーが先に設定されるので、force で上書きする
 logging.basicConfig(level=logging.INFO, format="%(message)s", force=True)
@@ -148,13 +149,19 @@ def dbt_build() -> None:
             raise SystemExit(f"dbt {args[0]} failed")
 
 
+def verified_url(site: dict) -> str:
+    """今の URL。確認できたことのない候補の URL は、次の巡回で候補から選び直すので含めない。"""
+    return site.get("website_url", "") if site.get("verified_at") else ""
+
+
 def urls_to_open(org: dict, site: dict, pin: str, cands: dict[str, list[str]]) -> list[str]:
-    return [pin] if pin else [site["website_url"]] if site.get("website_url") else cands.get(key(org), [])
+    return [pin] if pin else [verified_url(site)] if verified_url(site) else cands.get(key(org), [])
 
 
 def update(org: dict, site: dict, pin: dict, pages: list[dict], at: str) -> tuple[dict, list[dict]]:
     """開いた結果から、新しい official_sites の行と、履歴に追記する行を作る。
-    人が記録した URL (pin) は、HTTP 200 で開ければ確認できたとする。"""
+    人が記録した URL (pin) は、HTTP 200 で開ければ確認できたとする。
+    確認できた URL が無く、候補のサイトが接続を拒否したときは、その候補の URL を未確認で入れる。"""
     ok = sorted((p for p in pages if is_verified(org, p, trusted=bool(pin))), key=lambda p: len(p["final_url"]))
     shown = (ok or pages or [NO_PAGE])[0]
     row = {
@@ -164,19 +171,23 @@ def update(org: dict, site: dict, pin: dict, pages: list[dict], at: str) -> tupl
         "last_http_status": shown["http_status"],
         "last_page_title": shown["page_title"],
     }
+    before = site.get("website_url", "") if pin else verified_url(site)
     if not ok:
+        if not pin and not before:
+            url = min((p["final_url"] for p in pages if is_refused(p)), key=len, default="")
+            row.update(website_url=url, website_url_source="candidate" if url else "")
         return row, []
     url = ok[0]["final_url"]
     row["verified_at"] = at
-    if url == site.get("website_url"):
+    if url == before:
         return row, []
-    source = "manual" if pin else "redirect" if site.get("website_url") else "candidate"
+    source = "manual" if pin else "redirect" if before else "candidate"
     row.update(website_url=url, website_url_source=source, **({} if pin else {"recorded_by": "", "note": ""}))
     event = {
         **org_fields(org),
-        "event": "found" if not site.get("website_url") else "moved",
+        "event": "moved" if before else "found",
         "website_url": url,
-        "previous_website_url": site.get("website_url", ""),
+        "previous_website_url": before,
         "recorded_at": at,
     }
     return row, [event]
@@ -188,7 +199,7 @@ def crawl() -> None:
     sites, events = published(con)
     orgs = active(organizations(con), events)
     pins = {k: e["website_url"] for k, e in by_person(events).items() if e["event"] == "manual"}
-    cands = candidates([o for o in orgs if key(o) not in pins and not sites.get(key(o), {}).get("website_url")])
+    cands = candidates([o for o in orgs if key(o) not in pins and not verified_url(sites.get(key(o), {}))])
     plan = {key(o): urls_to_open(o, sites.get(key(o), {}), pins.get(key(o), ""), cands) for o in orgs}
     pages = fetch_all([u for urls in plan.values() for u in urls])
     results = [update(o, sites.get(key(o), {}), pins.get(key(o), ""), [pages[u] for u in plan[key(o)]], at) for o in orgs]

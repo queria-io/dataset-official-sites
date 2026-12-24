@@ -85,3 +85,8 @@ def is_verified(row: dict, page: dict, trusted: bool = False) -> bool:
     trusted (人が確認した URL) なら、開けただけで確認できたとする。"""
     title = page["page_title"].translate(VARIANTS)
     return page["http_status"] == "200" and (trusted or any(k.translate(VARIANTS) in title for k in keywords(row)))
+
+
+def is_refused(page: dict) -> bool:
+    """サイトはあるが、アクセス元によって接続を拒否している (401・403)。"""
+    return page["http_status"] in ("401", "403")
