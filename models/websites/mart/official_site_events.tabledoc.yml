@@ -19,26 +19,48 @@ description:
     - exclude: A person excluded the organization from the dataset. Recording manual afterward brings it back.
 columns:
   - name: legal_entity_number
-    title: 法人番号
+    title:
+      ja: 法人番号
+      en: Corporate number
     entity: legal_entity
   - name: local_government_code
-    title: 全国地方公共団体コード
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
     entity: city
   - name: name
-    title: 名前
+    title:
+      ja: 名前
+      en: Name
   - name: event
-    title: 種類
+    title:
+      ja: 種類
+      en: Kind
     description: found・moved・manual・exclude
   - name: website_url
     title: URL
-    description: 変更後の URL か、人が記録した URL。exclude の行は NULL
+    description:
+      ja: 変更後の URL か、人が記録した URL。exclude の行は NULL
+      en: URL after the change, or a URL recorded by a person. NULL for exclude rows
   - name: previous_website_url
-    title: 変更前の URL
+    title:
+      ja: 変更前の URL
+      en: URL before change
   - name: recorded_by
-    title: 記録した人
-    description: manual と exclude の行だけ
+    title:
+      ja: 記録した人
+      en: Recorded by
+    description:
+      ja: manual と exclude の行だけ
+      en: Only for manual and exclude rows
   - name: note
-    title: 備考
-    description: manual と exclude の行に、記録した理由
+    title:
+      ja: 備考
+      en: Remarks
+    description:
+      ja: manual と exclude の行に、記録した理由
+      en: Reason recorded, for manual and exclude rows
   - name: recorded_at
-    title: 記録日時
+    title:
+      ja: 記録日時
+      en: Date and time recorded
