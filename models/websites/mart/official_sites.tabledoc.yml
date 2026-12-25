@@ -23,42 +23,90 @@ description:
     - District courts and family courts share the same website, so they have the same URL.
 columns:
   - name: legal_entity_number
-    title: 法人番号
-    description: 13 桁。houjin_bangou と結合できる。政令指定都市の区は NULL
+    title:
+      ja: 法人番号
+      en: Corporate number
+    description:
+      ja: 13 桁。houjin_bangou と結合できる。政令指定都市の区は NULL
+      en: 13 digits. Can be joined with houjin_bangou. NULL for wards of designated cities
     entity: legal_entity
   - name: local_government_code
-    title: 全国地方公共団体コード
-    description: 6 桁（検査数字付き）。国の機関は NULL
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
+    description:
+      ja: 6 桁（検査数字付き）。国の機関は NULL
+      en: 6 digits (with check digit). NULL for national government organs
     entity: city
   - name: name
-    title: 名前
+    title:
+      ja: 名前
+      en: Name
   - name: organization_type
-    title: 種類
-    description: prefecture（都道府県）・municipality（市町村）・special_ward（東京都の特別区）・designated_city（政令指定都市）・ward（政令指定都市の区）・national_agency（府省庁・委員会・本部など）・court（裁判所）・public_prosecutors_office（検察庁）
+    title:
+      ja: 種類
+      en: Kind
+    description:
+      ja: prefecture（都道府県）・municipality（市町村）・special_ward（東京都の特別区）・designated_city（政令指定都市）・ward（政令指定都市の区）・national_agency（府省庁・委員会・本部など）・court（裁判所）・public_prosecutors_office（検察庁）
+      en: prefecture, municipality (city, town or village), special_ward (Tokyo special ward), designated_city, ward (ward of a designated city), national_agency (ministries, agencies, commissions, headquarters, etc.), court, public_prosecutors_office
     dimension: categorical
   - name: prefecture
-    title: 都道府県名
-    description: 地方公共団体はその都道府県、国の機関は法人番号の所在地の都道府県
+    title:
+      ja: 都道府県名
+      en: Prefecture name
+    description:
+      ja: 地方公共団体はその都道府県、国の機関は法人番号の所在地の都道府県
+      en: For local governments, their prefecture; for national government organs, the prefecture of the corporate number address
   - name: website_url
-    title: 公式サイトの URL
-    description: 確認できたときの到達先の URL（リダイレクトの後）。verified_at が NULL のときは、確認できていない候補の URL
+    title:
+      ja: 公式サイトの URL
+      en: Official website URL
+    description:
+      ja: 確認できたときの到達先の URL（リダイレクトの後）。verified_at が NULL のときは、確認できていない候補の URL
+      en: URL of the destination when verified (after redirects). When verified_at is NULL, a candidate URL that could not be verified
   - name: website_url_source
-    title: URL の出どころ
-    description: candidate（候補の一覧にある URL）・redirect（前の URL からリダイレクトされた）・manual（人が確認して記録した）
+    title:
+      ja: URL の出どころ
+      en: Origin of the URL
+    description:
+      ja: candidate（候補の一覧にある URL）・redirect（前の URL からリダイレクトされた）・manual（人が確認して記録した）
+      en: candidate (URL in the candidate list), redirect (redirected from the previous URL), manual (confirmed and recorded by a person)
   - name: recorded_by
-    title: 記録した人
-    description: website_url_source が manual のとき
+    title:
+      ja: 記録した人
+      en: Recorded by
+    description:
+      ja: website_url_source が manual のとき
+      en: When website_url_source is manual
   - name: note
-    title: 備考
-    description: website_url_source が manual のとき、記録した理由
+    title:
+      ja: 備考
+      en: Remarks
+    description:
+      ja: website_url_source が manual のとき、記録した理由
+      en: Reason recorded when website_url_source is manual
   - name: verified_at
-    title: 確認日時
-    description: website_url を最後に確認できた日時
+    title:
+      ja: 確認日時
+      en: Date and time confirmed
+    description:
+      ja: website_url を最後に確認できた日時
+      en: Date and time website_url was last confirmed
   - name: last_checked_at
-    title: 最終確認日時
-    description: 最後にサイトを開いた日時
+    title:
+      ja: 最終確認日時
+      en: Last confirmation date and time
+    description:
+      ja: 最後にサイトを開いた日時
+      en: Date and time the site was last opened
   - name: last_http_status
-    title: 最後の HTTP ステータス
-    description: 接続できなかったときは NULL
+    title:
+      ja: 最後の HTTP ステータス
+      en: Last HTTP status
+    description:
+      ja: 接続できなかったときは NULL
+      en: NULL when connection failed
   - name: last_page_title
-    title: 最後のページのタイトル
+    title:
+      ja: 最後のページのタイトル
+      en: Title of last page
