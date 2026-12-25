@@ -47,7 +47,7 @@ select coalesce(h.legal_entity_number, '') as legal_entity_number, m.*
 from m
 left join houjin_bangou.legal_entities.legal_entity_numbers h
     -- 表記は「ヶ・ケ」「檮・梼」が揺れる
-    on h.kind = '201' and h.prefecture = m.prefecture
+    on not h.is_closed and h.kind = '201' and h.prefecture = m.prefecture
     and translate(h.name, 'ケ檮', 'ヶ梼') = translate(m.name, 'ケ檮', 'ヶ梼')
     and m.organization_type <> 'ward'
 -- 同じ名前の団体が同じ都道府県に複数あれば、所在地が自分の団体を選ぶ
@@ -68,7 +68,7 @@ select
         else 'national_agency'
     end as organization_type
 from houjin_bangou.legal_entities.legal_entity_numbers
-where kind = '101'
+where not is_closed and kind = '101'
     and not (name like '%簡易裁判所' and name <> '東京簡易裁判所')
     and name not like '%検察審査会'
 """
