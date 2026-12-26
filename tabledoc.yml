@@ -52,4 +52,6 @@ spatial_coverage: [JP]
 update_frequency: monthly
 schemas:
   - name: websites
-    title: 公式サイト
+    title:
+      ja: 公式サイト
+      en: Official websites
