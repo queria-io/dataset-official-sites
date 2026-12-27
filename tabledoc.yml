@@ -14,17 +14,29 @@ description:
     Source: Official websites of each organization and agency, the Courts in Japan website, and the Public Prosecutors Office website. Corporate numbers are from the "National Tax Agency Corporate Number Publication Site" (National Tax Agency), and the list of organizations is from the "Standard Area Codes for Statistics" (Statistics Bureau, Ministry of Internal Affairs and Communications). Created by Queria.
 image: cover.png
 topics:
-  - 公式サイト
-  - ホームページ
-  - URL
-  - 地方公共団体
-  - 自治体
-  - 都道府県
-  - 市区町村
-  - 法人番号
-  - 国の機関
-  - 府省庁
-  - 裁判所
+  ja:
+    - 公式サイト
+    - ホームページ
+    - URL
+    - 地方公共団体
+    - 自治体
+    - 都道府県
+    - 市区町村
+    - 法人番号
+    - 国の機関
+    - 府省庁
+    - 裁判所
+  en:
+    - official websites
+    - websites
+    - URL
+    - local governments
+    - prefectures
+    - municipalities
+    - corporate number
+    - national government organizations
+    - ministries and agencies
+    - courts
 language: ja
 licenses:
   - CC-BY-4.0
