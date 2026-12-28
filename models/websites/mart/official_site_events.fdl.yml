@@ -1,0 +1,77 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: websites.official_site_events
+title:
+  ja: 公式サイトの URL の変更履歴
+  en: History of official website URL changes
+description:
+  ja: '公式サイトの URL が変わった記録と、人が記録した内容です。1 行が 1 回の変更または記録です。種別（event 列）の意味は次のとおりです。
+
+
+    - found: 候補の一覧から URL を見つけた
+
+    - moved: 前の URL からリダイレクトされて、到達先の URL が変わった
+
+    - manual: 人がサイトを確認して URL を記録した。以後の巡回ではこの URL を開く
+
+    - exclude: 人が対象から外した。後から manual を記録すると、対象に戻る'
+  en: 'Records of changes to the URLs of official websites, and records entered by
+    people. Each row is one change or record. The values of the event column are as
+    follows.
+
+
+    - found: The URL was found in a list of candidates.
+
+    - moved: The previous URL redirected, and the destination URL changed.
+
+    - manual: A person checked the site and recorded the URL. Later crawls open this
+    URL.
+
+    - exclude: A person excluded the organization from the dataset. Recording manual
+    afterward brings it back.'
+columns:
+- name: legal_entity_number
+  title:
+    ja: 法人番号
+    en: Corporate number
+  entity: jp.legal_entity
+- name: local_government_code
+  title:
+    ja: 全国地方公共団体コード
+    en: Local government code
+  entity: jp.city
+- name: name
+  title:
+    ja: 名前
+    en: Name
+- name: event
+  title:
+    ja: 種類
+    en: Kind
+  description: found・moved・manual・exclude
+- name: website_url
+  title: URL
+  description:
+    ja: 変更後の URL か、人が記録した URL。exclude の行は NULL
+    en: URL after the change, or a URL recorded by a person. NULL for exclude rows
+- name: previous_website_url
+  title:
+    ja: 変更前の URL
+    en: URL before change
+- name: recorded_by
+  title:
+    ja: 記録した人
+    en: Recorded by
+  description:
+    ja: manual と exclude の行だけ
+    en: Only for manual and exclude rows
+- name: note
+  title:
+    ja: 備考
+    en: Remarks
+  description:
+    ja: manual と exclude の行に、記録した理由
+    en: Reason recorded, for manual and exclude rows
+- name: recorded_at
+  title:
+    ja: 記録日時
+    en: Date and time recorded
